@@ -17,6 +17,7 @@ concurrency:
 
 env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  OJ_VERSION: v0.4.13
 
 jobs:
   deploy:
@@ -29,9 +30,21 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
           cache-dependency-path: ./package-lock.json
+
+      - name: Install oj
+        run: |
+          curl -fsSL "https://github.com/lovablelabs/oj/releases/download/${OJ_VERSION}/oj-aarch64-unknown-linux-gnu.tar.gz" | tar xz
+          install -m 755 "$(find . -maxdepth 2 -type f -name oj | head -1)" /usr/local/bin/oj
+          oj --version
+
+      - name: Cache demo assets
+        uses: actions/cache@v4
+        with:
+          path: .v86-cache
+          key: v86-${{ hashFiles('scripts/fetch-linux-image.mjs', 'scripts/build-v86-state.mjs', 'scripts/fetch-bash-webc.mjs') }}
 
       - name: Install dependencies and build
         run: npm ci && npm run build
@@ -40,4 +53,4 @@ jobs:
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build
+          publish_dir: ./dist/client

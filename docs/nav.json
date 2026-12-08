@@ -1,0 +1,55 @@
+{
+  "items": [
+    {
+      "type": "folder",
+      "path": "/install",
+      "title": "Install",
+      "children": [
+        { "type": "link", "path": "/", "title": "Overview" },
+        { "type": "link", "path": "/macos" },
+        { "type": "link", "path": "/linux" },
+        { "type": "link", "path": "/windows" },
+        { "type": "link", "path": "/freebsd" },
+        { "type": "link", "path": "/webassembly" },
+        { "type": "link", "path": "/using-cargo" },
+        { "type": "link", "path": "/build-from-source" },
+        { "type": "link", "path": "/terminfo" }
+      ]
+    },
+    { "type": "link", "path": "/config", "title": "Configuration" },
+    { "type": "link", "path": "/key-bindings" },
+    { "type": "link", "path": "/command-line-interface" },
+    {
+      "type": "folder",
+      "path": "/features",
+      "title": "Features",
+      "children": [
+        { "type": "link", "path": "/", "title": "Overview" },
+        { "type": "link", "path": "/rio-is-fast" },
+        { "type": "link", "path": "/adaptive-theme" },
+        { "type": "link", "path": "/navigation" },
+        { "type": "link", "path": "/split-panels" },
+        { "type": "link", "path": "/multi-windows" },
+        { "type": "link", "path": "/vi-mode" },
+        { "type": "link", "path": "/hints" },
+        { "type": "link", "path": "/hyperlinks" },
+        { "type": "link", "path": "/shell-integration" },
+        { "type": "link", "path": "/ime-support" },
+        { "type": "link", "path": "/wide-color-gamut" },
+        { "type": "link", "path": "/retroarch-shaders" },
+        { "type": "link", "path": "/spawn-or-fork" },
+        { "type": "link", "path": "/kitty-keyboard-protocol" },
+        { "type": "link", "path": "/kitty-graphics-protocol" },
+        { "type": "link", "path": "/iterm2-image-protocol" },
+        { "type": "link", "path": "/sixel-protocol" },
+        { "type": "link", "path": "/glyph-protocol" }
+      ]
+    },
+    { "type": "link", "path": "/default-colors" },
+    { "type": "link", "path": "/escape-sequence-support" },
+    { "type": "link", "path": "/benchmarks" },
+    { "type": "link", "path": "/frequently-asked-questions", "title": "FAQ" },
+    { "type": "link", "path": "/rio-vt" },
+    { "type": "link", "path": "/librio" }
+  ]
+}

@@ -1,0 +1,21 @@
+---
+title: 'Rio Docs'
+language: 'en'
+---
+
+## Get started
+
+Install Rio and run it. It works out of the box, with every option documented in the [configuration reference](/docs/config) when you want to change something.
+
+<ButtonLinks links={[{ label: 'Download', href: '/download', brand: true }, { label: 'Build from source', href: '/docs/install/build-from-source' }]} />
+
+## Featured documentation
+
+<CardLinks cards={[
+  { title: 'Configuration', description: 'Every option in config.toml: fonts, colors, cursor, window, shell, navigation and more.', href: '/docs/config' },
+  { title: 'Key bindings', description: 'The default shortcuts on each platform, and how to define your own.', href: '/docs/key-bindings' },
+  { title: 'Features', description: 'Splits, tabs, Vi mode, hints, shell integration and the protocols Rio speaks.', href: '/docs/features' },
+  { title: 'Escape sequence support', description: 'Which control sequences the terminal implements, and how.', href: '/docs/escape-sequence-support' },
+  { title: 'Benchmarks', description: 'Throughput, latency and frame pacing against other terminals.', href: '/docs/benchmarks' },
+  { title: 'librio and rio-vt', description: 'Embed the terminal engine in your own app through a C ABI or as a Rust crate.', href: '/librio' },
+]} />

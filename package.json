@@ -1,50 +1,56 @@
 {
-  "name": "rio-docs",
+  "name": "rioterm.com",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "docusaurus": "docusaurus",
-    "start": "docusaurus start",
-    "build": "docusaurus build",
-    "swizzle": "docusaurus swizzle",
-    "deploy": "docusaurus deploy",
-    "clear": "docusaurus clear",
-    "serve": "docusaurus serve",
-    "write-translations": "docusaurus write-translations",
-    "write-heading-ids": "docusaurus write-heading-ids",
-    "format": "prettier \"**/*.{js,mjs,css,html,json,yml,md}\" --write"
+    "generate": "node scripts/generate.mjs",
+    "demo-assets": "node scripts/demo-assets.mjs",
+    "predev": "npm run generate && npm run demo-assets",
+    "dev": "oj dev .",
+    "prebuild": "npm run generate && npm run demo-assets",
+    "build": "oj build .",
+    "serve": "node scripts/serve.mjs",
+    "format": "prettier \"**/*.{js,jsx,ts,tsx,mjs,css,html,json,yml,md}\" --write",
+    "postbuild": "node scripts/postbuild.mjs"
   },
   "dependencies": {
-    "@docusaurus/core": "^3.10.2",
-    "@docusaurus/plugin-google-gtag": "^3.10.2",
-    "@docusaurus/preset-classic": "^3.10.2",
-    "@docusaurus/theme-search-algolia": "^3.10.2",
-    "@mdx-js/react": "3.1.1",
-    "clsx": "2.1.1",
-    "prism-react-renderer": "2.4.1",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "react-tweet": "3.2.2"
+    "@mdx-js/react": "^3.1.1",
+    "@tanstack/react-router": "^1.170.46",
+    "@tanstack/react-start": "^1.169.5",
+    "@wasmer/sdk": "^0.10.0",
+    "clsx": "^2.1.1",
+    "minisearch": "^7.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-tweet": "^3.3.1",
+    "rioterm": "0.1.8",
+    "v86": "^0.5.473"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "^3.10.0",
-    "@docusaurus/tsconfig": "^3.10.0",
-    "@docusaurus/types": "^3.10.0",
-    "prettier": "3.6.2"
-  },
-  "browserslist": {
-    "production": [
-      ">0.5%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+    "@mdx-js/rollup": "^3.1.1",
+    "@shikijs/rehype": "^4.6.0",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "github-slugger": "^2.0.0",
+    "gray-matter": "^4.0.3",
+    "mdast-util-to-string": "^4.0.0",
+    "prettier": "^3.6.2",
+    "rehype-slug": "^6.0.0",
+    "remark-directive": "^4.0.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-mdx": "^3.1.1",
+    "remark-parse": "^11.0.0",
+    "shiki": "^4.6.0",
+    "typescript": "^5.9.0",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.0.0",
+    "vite": "^8.3.8"
   },
   "engines": {
-    "node": ">=20.0"
+    "node": ">=22.15"
   }
 }

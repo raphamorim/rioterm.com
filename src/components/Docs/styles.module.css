@@ -1,0 +1,274 @@
+.page {
+  --sidebar-width: 300px;
+  --toc-width: 235px;
+  --content-width: 800px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: calc(100vh - var(--header-height));
+}
+
+.sidebar {
+  display: none;
+  flex: none;
+  width: var(--sidebar-width);
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100vh - var(--header-height));
+  overflow-y: auto;
+  padding: 1rem 1rem 3rem;
+  border-right: 1px solid var(--border-1);
+  scrollbar-width: thin;
+}
+
+@media (min-width: 784px) {
+  .sidebar {
+    display: block;
+  }
+}
+
+.main {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  max-width: calc(var(--content-width) + var(--toc-width) + 96px);
+}
+
+.article {
+  flex: 1;
+  min-width: 0;
+  max-width: var(--content-width);
+  padding: 0 max(20px, env(safe-area-inset-left, 0px)) 4rem;
+}
+
+@media (min-width: 784px) {
+  .article {
+    padding-inline: 32px;
+  }
+}
+
+.crumbBar {
+  padding: 0.875rem 0 1.5rem;
+  border-bottom: 1px solid var(--border-1);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-5);
+  font-size: 0.9375rem;
+}
+
+.crumbs a {
+  color: var(--text-5);
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  color: var(--text-9);
+}
+
+.crumbSep {
+  margin: 0 0.5rem;
+  color: var(--text-3);
+}
+
+.crumbLast {
+  color: var(--text-9);
+}
+
+.titleBlock {
+  padding: 1.75rem 0 1.875rem;
+  border-bottom: 1px solid var(--border-1);
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: 1.875rem;
+  }
+}
+
+.description {
+  margin-top: 0.625rem;
+  max-width: 44rem;
+  color: var(--text-5);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.articleFooter {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-1);
+}
+
+.edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-5);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.edit:hover {
+  color: var(--text-9);
+}
+
+/* Nav tree */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nested {
+  margin: 2px 0 6px 12px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border-1);
+}
+
+.node {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-5);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.12s,
+    color 0.12s;
+}
+
+.node:hover {
+  background: var(--bg-2);
+  color: var(--text-9);
+  text-decoration: none;
+}
+
+.folder {
+  color: var(--text-7);
+  font-weight: 500;
+}
+
+.root {
+  color: var(--text-7);
+  font-weight: 500;
+}
+
+.link {
+  font-weight: 400;
+}
+
+.active,
+.active:hover {
+  background: var(--brand-strong);
+  color: #fff;
+}
+
+.chevron {
+  flex: none;
+  color: var(--text-4);
+  transition: transform 0.2s;
+}
+
+.chevronOpen {
+  transform: rotate(-180deg);
+}
+
+/* Table of contents */
+
+.toc {
+  display: none;
+  flex: none;
+  width: var(--toc-width);
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  align-self: flex-start;
+  max-height: calc(100vh - var(--header-height) - 48px);
+  margin: 7.25rem 24px 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+@media (min-width: 1276px) {
+  .toc {
+    display: block;
+  }
+}
+
+.tocTitle {
+  margin: 0 0 0.75rem 14px;
+  color: var(--text-7);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tocList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tocItem {
+  --item-color: var(--border-2);
+  border-left: 2px solid var(--item-color);
+  padding: 0.3rem 0 0.3rem 12px;
+}
+
+.tocItemDeep {
+  padding-left: 24px;
+}
+
+.tocItem a {
+  display: block;
+  color: var(--text-5);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.tocItem:hover {
+  --item-color: var(--text-4);
+}
+
+.tocItem:hover a {
+  color: var(--text-9);
+}
+
+.tocActive {
+  --item-color: var(--brand);
+}
+
+.tocActive a {
+  color: var(--text-9);
+  font-weight: 500;
+}

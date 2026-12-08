@@ -1,0 +1,133 @@
+---
+layout: post
+title: 'Rio 0.6: Glyph Protocol grows up, native tabs by default, lower latency'
+date: 2026-12-08 09:00
+description: 'Rio 0.6 brings a vector format and a reviewed spec to Glyph Protocol, native macOS tabs in the unified titlebar, lower input latency, cheaper frames, and a long list of fixes to splits, fonts and the cursor.'
+categories: macos linux windows
+authors: raphamorim
+---
+
+Hey folks!
+
+Rio 0.6 is here. The 0.5 series was thirty-odd small releases in a row; this one is a bigger step. Glyph Protocol went through six spec revisions and a review against kitty's implementation, macOS gets native tabs in the titlebar by default, and a lot of work went into making a keystroke reach the screen sooner.
+
+Here is what changed and why.
+
+{/* truncate */}
+
+## Glyph Protocol: from v1.13 to v1.18
+
+[Glyph Protocol](/docs/features/glyph-protocol) lets a program register its own glyphs with the terminal instead of asking you to install a patched font. Most of this cycle went into the spec, and much of it came from other terminal authors reading it closely: Kovid Goyal reviewed it twice while implementing it in kitty, and Jeff Quast raised the grapheme question from contour's side. The protocol is better for it.
+
+**A vector format, `vg`.** `fmt=vg` sends SVG path data as text: layers of fills, strokes and clips, painted with the foreground, a fixed colour, or a gradient. It is placed by its viewBox with `fit` and `align`, like SVG's `preserveAspectRatio`. It is now the recommended format, and every format is optional, `glyf` included: a terminal lists what it accepts and rejects the rest with `reason=unsupported_format`.
+
+**One reserved block.** Registrations are now accepted only in `U+100000`–`U+1003FF`, the first 1024 codepoints of Supplementary PUA-B. Allowing all of the Private Use Areas let a program redefine a Nerd Fonts icon, such as the git branch glyph in your prompt, and exit, leaving every later program in that session drawing its version. Nerd Fonts confirmed it will not use the block.
+
+**Registrations bind when text is printed.** Re-registering or clearing a glyph only affects text printed afterwards. In Rio this also means registering and clearing no longer repaint the whole screen.
+
+**Detection that is safe inside screen and tmux.** Clients send the support query followed by DA1, the way kitty's graphics and keyboard protocols are detected. A DA1 reply with nothing before it means no support, and the client sends nothing else.
+
+**Ask about a whole grapheme cluster.** `q;grapheme=` answers for a cluster as a whole, so a program can tell whether an emoji such as a ZWJ family will render joined instead of checking each codepoint.
+
+There is more in the details: the payload cap is 32 KiB, a full reset clears every registration, terminals may enforce a memory budget, and COLRv1 sweep gradients are drawn properly. Rio implements all of v1.18.
+
+## macOS: native tabs in the unified titlebar
+
+On macOS, new tabs are now native macOS tabs sitting next to the traffic lights. On macOS 26 and later the liquid glass background extends under them, so the window is one surface. The window title shows while there is a single tab and gives way to the tabs once there are more. The titlebar work was contributed by [@fguisso](https://github.com/fguisso).
+
+This is the new default on macOS only; other platforms keep Rio's own tab strip. If you preferred the old look, it is two lines away:
+
+```toml
+[navigation]
+mode = "Tab"
+```
+
+Or keep native tabs but put AppKit's tab row below the titlebar:
+
+```toml
+[window]
+macos-use-unified-titlebar = false
+```
+
+## Lower input latency
+
+Several small changes add up here:
+
+- A keystroke is written to the PTY on the wakeup that delivers it, rather than a poll round later.
+- Replies to a program's queries (DA, DSR, DECRQM, XTVERSION, the kitty keyboard and graphics reports) are written by the thread that parses them instead of travelling through the UI thread.
+- A burst of output wakes the UI thread once instead of twice.
+- The reader thread lets go of the terminal lock after every chunk of at most 64 KiB, so a frame or a keystroke no longer waits for a whole burst of output to be parsed.
+
+If you want to measure these paths yourself on a real PTY:
+
+```sh
+cargo run -p rio-vt --release --example pty_latency
+```
+
+## Cheaper frames
+
+A search used to rebuild every row of the screen on every frame, and a selection drag or a hovered hint did so on every change. Now only the rows a highlight left and the rows it entered are rebuilt. The frame after a full-screen scroll no longer rebuilds every row a second time, and a reverse scroll inside a scroll region, as a pager or an editor does, damages only that region.
+
+Text got faster too. With grapheme clustering on, which is the default, any run containing a non-ASCII character took a slow per-codepoint path; it now takes the bulk writers. On macOS, shaping, rasterization and metrics share one CoreText font object per size instead of creating a new one on every call.
+
+One visible side effect: a ligature under the cursor is split while the cursor is on it and joined again as soon as the cursor leaves. If you would rather keep ligatures joined under the cursor:
+
+```toml
+[fonts]
+cursor-shaping-break = false
+```
+
+## The cursor
+
+- **Programs can make the cursor blink.** With `cursor.blinking` unset, the cursor is steady and programs may make it blink. Set it to `true` or `false` and that is the default a legacy program can't override for good.
+- **A shape change shows up right away.** When nvim or fish's vi mode switched between a block and a beam, the old shape stayed until the cursor moved or text changed. The next frame now draws the new cursor, in a split too. With [@alezunino](https://github.com/alezunino).
+- **New tabs and splits take the configured cursor**, so an editor's insert-mode beam no longer carries over to them, and that beam survives saving your config.
+
+## Splits
+
+- **The `MoveDivider` keys work.** `MoveDividerUp`, `MoveDividerDown`, `MoveDividerLeft` and `MoveDividerRight` did nothing with the default config. The neighbouring pane is now found through the split tree, as the mouse drag does.
+- **Dragging a divider is cheaper.** A drag used to resize every pane and send a window size change to every program on each pixel of movement, so vim or tmux beside the divider repainted per pixel. Only the panes whose size changed are touched now.
+- **A moved divider keeps its ratio** when the window shrinks instead of drifting.
+- **Focus reports follow the active pane.** Programs that enable focus reporting were told about focus only when the OS window gained or lost it, so switching tabs or splits left vim and tmux with a stale state. Focus is now tracked per pane.
+
+## Fonts
+
+**Variable fonts on Linux and Windows draw the instance you configured.** The named instance a font lookup matches (Regular, Bold, an italic, or one with design axes like Recursive's `MONO`) is replayed into shaping, rasterizing and metrics, as on macOS. This also fixes a Regular glyph coming out Bold when it was rasterized right after a Bold one.
+
+**macOS: missing characters no longer turn later ones into placeholder boxes.** When no font had a codepoint, CoreText handed back `LastResort`, its font of placeholder boxes, and Rio kept it. From then on, any character not yet seen in that session could show as a box. Rio now treats `LastResort` as not installed, as kitty and WezTerm do, and searches the installed fonts itself when CoreText's cascade comes up empty, so an icon in an installed Nerd Font is found.
+
+## `working-dir` does what you expect
+
+`"home"` and a leading `~` are the home directory and `"inherit"` is the current one, on every platform. `~` used to be passed on literally and failed the spawn.
+
+```toml
+working-dir = "~/projects"
+```
+
+A directory a shell can't be started in now falls back to the current directory with a warning in the window, instead of failing. And with `use-fork`, the default on Linux and BSD, the setting was ignored entirely; shells now start there too.
+
+## Fixes worth calling out
+
+- **Text split across reads is no longer dropped.** "déjà vu à côté" fed in three byte chunks at the wrong boundaries came out as "côé". Not anymore.
+- **Resizing no longer loses the cursor's line.** Shrinking a window until the cursor's line wrapped and then growing it back could leave a blank screen with the line in scrollback. Fixed, with reports from [@lu-zero](https://github.com/lu-zero).
+- **Notifications show their text as written.** On Windows, a notification such as `a && b` failed to load and nothing appeared. On Linux and BSD, `<b>` from terminal output is shown as text instead of being interpreted as markup.
+
+## For embedders: librio and rio-window
+
+[librio](/librio) picked up three things:
+
+- **Open a surface over a pty the host already holds.** `Engine::adopt_surface(desc, fd)` takes a pty master instead of spawning a shell, like foot's `--pty`.
+- **Draw Glyph Protocol glyphs.** A host lists the payload formats it draws, and programs are offered exactly those. A host that lists none has no Glyph Protocol at all, so a program's probe finds no support.
+- **Send focus reports**, and get a render request on selection changes without waiting for the next output.
+
+In rio-window, a `notification` module replaces the `rio-notifier` crate, which is removed from the workspace and gets no further releases.
+
+## Getting it
+
+Grab 0.6 from the [download page](/download). The full list, with a pull request behind every line, is in the [changelog](https://github.com/raphamorim/rio/blob/main/CHANGELOG.md).
+
+Thank you to everyone who contributed code, reports and spec reviews to this release: [@fguisso](https://github.com/fguisso), [@alezunino](https://github.com/alezunino), [@lu-zero](https://github.com/lu-zero), Kovid Goyal and Jeff Quast.
+
+All the best,
+
+Raphael.

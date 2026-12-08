@@ -1,0 +1,149 @@
+.page {
+  padding-top: 3.5rem;
+  padding-bottom: 6rem;
+}
+
+.header {
+  max-width: 44rem;
+  margin-bottom: 3rem;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  margin-top: 0.75rem;
+  color: var(--text-5);
+  font-size: 1.125rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 52rem;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem 2rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--border-1);
+}
+
+@media (min-width: 720px) {
+  .item {
+    grid-template-columns: 9.5rem 1fr;
+  }
+}
+
+.date {
+  color: var(--text-4);
+  font-size: 0.875rem;
+  padding-top: 0.25rem;
+}
+
+.itemBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.itemTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.itemTitle a {
+  color: var(--text-9);
+  text-decoration: none;
+}
+
+.itemTitle a:hover {
+  color: var(--brand);
+}
+
+.itemText {
+  color: var(--text-5);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.authors {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-5);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.author:hover {
+  color: var(--text-9);
+}
+
+.avatar {
+  border-radius: 50%;
+}
+
+.postPage {
+  display: flex;
+  justify-content: center;
+}
+
+.post {
+  width: 100%;
+  max-width: 46rem;
+}
+
+.postHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1.75rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-1);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--text-4);
+  font-size: 0.875rem;
+}
+
+.back {
+  color: var(--text-5);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--text-9);
+}
+
+.postTitle {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 640px) {
+  .postTitle {
+    font-size: 1.75rem;
+  }
+}
