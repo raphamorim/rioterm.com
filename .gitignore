@@ -25,9 +25,6 @@ yarn-error.log*
 /public/wasmer
 /.v86-cache
 
-# Generated search index
-/public/search-index.json
-
 # Empty file-route tree the Start generator writes
 /src/routeTree.gen.ts
 /.oj-cache

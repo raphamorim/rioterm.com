@@ -1,0 +1,20 @@
+/* DocSearch's own styles, on the site's tokens. */
+:root {
+  --docsearch-primary-color: var(--brand);
+  --docsearch-highlight-color: var(--brand);
+  --docsearch-modal-background: var(--bg-1);
+  --docsearch-searchbox-background: var(--bg-0);
+  --docsearch-searchbox-focus-background: var(--bg-0);
+  --docsearch-footer-background: var(--bg-2);
+  --docsearch-text-color: var(--text-7);
+  --docsearch-muted-color: var(--text-4);
+  --docsearch-hit-background: var(--bg-2);
+  --docsearch-hit-color: var(--text-6);
+  --docsearch-container-background: rgba(0, 0, 0, 0.7);
+}
+
+.DocSearch-Button {
+  height: 36px;
+  margin: 0;
+  border-radius: var(--radius);
+}

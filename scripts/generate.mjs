@@ -1,11 +1,10 @@
 // Builds everything the routes need to know about the content before oj runs:
 //   src/generated/docs.json   docs pages (title, description, headings) + nav tree
 //   src/generated/blog.json   blog posts, newest first
-//   public/search-index.json  sections for the ⌘K search
 //   oj.config.json            every route, so `oj build` prerenders each one
 //
 // Heading ids use github-slugger, the same as rehype-slug in the MDX
-// pipeline, so the table of contents and search anchors always match.
+// pipeline, so the table of contents anchors always match.
 
 import {
   readdirSync,
@@ -60,37 +59,13 @@ function parse(file) {
   const tree = processor.parse(content);
   const slugger = new GithubSlugger();
   const headings = [];
-  const sections = [];
-  let current = { id: '', title: data.title ?? '', text: [] };
-  const flush = () => {
-    if (current.text.length || current.id === '') sections.push(current);
-  };
   for (const node of tree.children) {
     if (node.type === 'heading') {
       const text = toString(node);
-      const id = slugger.slug(text);
-      headings.push({ id, depth: node.depth, text });
-      flush();
-      current = { id, title: text, text: [] };
-    } else if (
-      node.type !== 'mdxjsEsm' &&
-      node.type !== 'yaml' &&
-      node.type !== 'html'
-    ) {
-      const text = toString(node).replace(/\s+/g, ' ').trim();
-      if (text) current.text.push(text);
+      headings.push({ id: slugger.slug(text), depth: node.depth, text });
     }
   }
-  flush();
-  return {
-    frontmatter: data,
-    headings,
-    sections: sections.map((s) => ({
-      id: s.id,
-      title: s.title,
-      text: s.text.join(' ').slice(0, 4000),
-    })),
-  };
+  return { frontmatter: data, headings };
 }
 
 // ---------------------------------------------------------------- docs
@@ -98,7 +73,7 @@ function parse(file) {
 const docPages = {};
 for (const rel of walk(DOCS)) {
   const slug = rel.replace(/\.mdx?$/, '').replace(/(^|\/)index$/, '');
-  const { frontmatter, headings, sections } = parse(join(DOCS, rel));
+  const { frontmatter, headings } = parse(join(DOCS, rel));
   if (!frontmatter.title) throw new Error(`docs/${rel} has no title`);
   if (docPages[slug])
     throw new Error(
@@ -110,7 +85,6 @@ for (const rel of walk(DOCS)) {
     title: frontmatter.title,
     description: frontmatter.description ?? '',
     headings: headings.filter((h) => h.depth >= 2 && h.depth <= 4),
-    sections,
   };
 }
 
@@ -155,7 +129,7 @@ for (const rel of walk(BLOG)) {
   const m = rel.match(/^(\d{4})-(\d{2})-(\d{2})-(.+)\.mdx?$/);
   if (!m) continue;
   const [, y, mo, d, slug] = m;
-  const { frontmatter, sections } = parse(join(BLOG, rel));
+  const { frontmatter } = parse(join(BLOG, rel));
   const authorIds = String(frontmatter.authors ?? frontmatter.author ?? '')
     .split(/[,\s]+/)
     .filter(Boolean);
@@ -166,7 +140,6 @@ for (const rel of walk(BLOG)) {
     description: frontmatter.description ?? '',
     date: `${y}-${mo}-${d}`,
     authors: authorIds.map((id) => ({ id, ...(authors[id] ?? { name: id }) })),
-    sections,
   });
 }
 posts.sort((a, b) => (a.date < b.date ? 1 : -1));
@@ -192,57 +165,7 @@ const docsOut = {
 };
 writeFileSync(join(OUT, 'docs.json'), JSON.stringify(docsOut, null, 2));
 
-writeFileSync(
-  join(OUT, 'blog.json'),
-  JSON.stringify(
-    posts.map(({ sections, ...p }) => p),
-    null,
-    2,
-  ),
-);
-
-const breadcrumbFor = (slug) => {
-  const crumbs = [];
-  const walkNav = (items, trail) => {
-    for (const it of items) {
-      const t = [...trail, it.title];
-      if (it.slug === slug) crumbs.push(...t);
-      if (it.type === 'folder') walkNav(it.children, t);
-    }
-  };
-  walkNav(nav, []);
-  return crumbs;
-};
-
-const search = [];
-for (const page of Object.values(docPages)) {
-  const url = page.slug ? `/docs/${page.slug}` : '/docs';
-  const breadcrumb = ['Docs', ...breadcrumbFor(page.slug)];
-  for (const s of page.sections) {
-    search.push({
-      id: s.id ? `${url}#${s.id}` : url,
-      kind: s.id ? 'section' : 'page',
-      title: s.title,
-      breadcrumb: s.id ? breadcrumb : breadcrumb.slice(0, -1),
-      text: s.text,
-    });
-  }
-}
-for (const post of posts) {
-  for (const s of post.sections) {
-    search.push({
-      id: s.id ? `${post.url}#${s.id}` : post.url,
-      kind: s.id ? 'section' : 'post',
-      title: s.title,
-      breadcrumb: s.id ? ['Blog', post.title] : ['Blog'],
-      text: s.text,
-    });
-  }
-}
-writeFileSync(
-  join(root, 'public', 'search-index.json'),
-  JSON.stringify(search),
-);
+writeFileSync(join(OUT, 'blog.json'), JSON.stringify(posts, null, 2));
 
 const routes = [
   '/',
@@ -263,5 +186,5 @@ writeFileSync(
 );
 
 console.log(
-  `generate: ${Object.keys(docPages).length} docs, ${posts.length} posts, ${search.length} search sections, ${routes.length} routes`,
+  `generate: ${Object.keys(docPages).length} docs, ${posts.length} posts, ${routes.length} routes`,
 );
