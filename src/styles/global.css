@@ -1,0 +1,525 @@
+/* rioterm.com — dark only. Tokens first, then the base, then shared content
+   (.prose) styles that docs, blog posts and the librio page all use. */
+
+:root {
+  color-scheme: dark;
+
+  --header-height: 64px;
+
+  --bg-0: #000;
+  --bg-1: #16161a;
+  --bg-2: #1d1d21;
+  --bg-3: #26262b;
+
+  --border-1: #232328;
+  --border-2: #2e2e34;
+  --border-3: #44444b;
+
+  --text-3: #5b5b63;
+  --text-4: #85858d;
+  --text-5: #9a9aa2;
+  --text-6: #c4c4c9;
+  --text-7: #dcdcdf;
+  --text-9: #f4f4f5;
+
+  --brand: #e879f9;
+  --brand-strong: #c026d3;
+  --brand-2: #00dbe5;
+  --gradient: linear-gradient(-120deg, #fb43fe 30%, #00dbe5);
+  --gradient-button: linear-gradient(135deg, #fb43fe, #00dbe5);
+
+  --callout-note: #61aeee;
+  --callout-tip: #98c379;
+  --callout-info: #61aeee;
+  --callout-warning: #e6c07b;
+  --callout-caution: #e06c75;
+  --callout-danger: #e06c75;
+
+  --font-sans: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius: 6px;
+  --container: 1300px;
+  --container-wide: 1700px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-0);
+  color: var(--text-6);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.noScroll {
+  overflow: hidden;
+}
+
+::selection {
+  background: rgba(232, 121, 249, 0.45);
+  color: #fff;
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-9);
+  line-height: 1.2;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--font-mono);
+}
+
+/* Layout containers */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: max(24px, env(safe-area-inset-left, 0px));
+}
+
+@media (min-width: 960px) {
+  .container {
+    padding-inline: 48px;
+  }
+}
+
+.container-wide {
+  width: 100%;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding-inline: max(20px, env(safe-area-inset-left, 0px));
+}
+
+@media (min-width: 960px) {
+  .container-wide {
+    padding-inline: 40px;
+  }
+}
+
+/* Shared content styles for rendered Markdown */
+
+.prose {
+  color: var(--text-5);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.prose > * + * {
+  margin-top: 1em;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: var(--text-9);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+.prose h1 {
+  font-size: 2rem;
+  margin-top: 3rem;
+}
+
+.prose h2 {
+  font-size: 1.5rem;
+  margin-top: 3rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-1);
+}
+
+.prose h3 {
+  font-size: 1.1875rem;
+  margin-top: 2.25rem;
+}
+
+.prose h4 {
+  font-size: 1rem;
+  margin-top: 1.75rem;
+}
+
+.prose h2 + h3,
+.prose h3 + h4 {
+  margin-top: 1.25rem;
+}
+
+.prose strong {
+  color: var(--text-7);
+  font-weight: 600;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.75rem;
+}
+
+.prose li + li {
+  margin-top: 0.35em;
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin-top: 0.35em;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-1);
+  margin: 2.5rem 0;
+}
+
+.prose blockquote {
+  margin: 0;
+  padding: 0.25rem 1.25rem;
+  border-left: 3px solid var(--border-3);
+  color: var(--text-4);
+}
+
+.prose :not(pre) > code {
+  background: var(--bg-2);
+  border: 1px solid var(--border-2);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.875em;
+  color: var(--text-7);
+}
+
+.prose a:not([class]) code {
+  color: var(--brand);
+}
+
+.prose pre {
+  position: relative;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border-2);
+  border-radius: 8px;
+  background: var(--bg-1) !important;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+.prose pre code {
+  display: block;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+.prose pre .line:empty::after {
+  content: ' ';
+}
+
+.prose kbd {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid var(--border-3);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--bg-2);
+  color: var(--text-7);
+  font-size: 0.8125em;
+  line-height: 1.6;
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border-2);
+}
+
+.prose details {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-2);
+  border-radius: 8px;
+  background: var(--bg-1);
+}
+
+.prose summary {
+  cursor: pointer;
+  color: var(--text-7);
+  font-weight: 500;
+}
+
+/* Tables scroll inside their own box on narrow screens. */
+.prose .table-wrap {
+  overflow-x: auto;
+}
+
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9375rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--border-2);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background: var(--bg-1);
+  color: var(--text-7);
+  font-weight: 600;
+}
+
+/* Callouts (:::tip[Title] in Markdown) */
+
+.prose .callout {
+  --callout-color: var(--callout-note);
+  margin: 1.5rem 0;
+  padding: 0.875rem 1.25rem;
+  border-left: 3px solid var(--callout-color);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--callout-color) 7%, var(--bg-1));
+}
+
+.prose .callout > * + * {
+  margin-top: 0.6em;
+}
+
+.prose .callout-title {
+  color: var(--callout-color);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.prose .callout-tip {
+  --callout-color: var(--callout-tip);
+}
+.prose .callout-info {
+  --callout-color: var(--callout-info);
+}
+.prose .callout-warning {
+  --callout-color: var(--callout-warning);
+}
+.prose .callout-caution {
+  --callout-color: var(--callout-caution);
+}
+.prose .callout-danger {
+  --callout-color: var(--callout-danger);
+}
+
+/* Heading anchors */
+
+.prose .heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.prose .heading .anchor {
+  display: inline-flex;
+  opacity: 0;
+  color: var(--text-4);
+  transition: opacity 0.15s;
+}
+
+.prose .heading:hover .anchor,
+.prose .heading .anchor:focus-visible {
+  opacity: 1;
+}
+
+.prose .heading:target {
+  animation: heading-flash 1.5s ease-out;
+}
+
+@keyframes heading-flash {
+  0% {
+    color: var(--brand);
+  }
+  100% {
+    color: var(--text-9);
+  }
+}
+
+/* Code block copy button */
+
+.codeBlock {
+  position: relative;
+}
+
+.codeBlock .copy {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border-2);
+  border-radius: 6px;
+  background: var(--bg-2);
+  color: var(--text-5);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.15s,
+    color 0.15s;
+}
+
+.codeBlock:hover .copy,
+.codeBlock .copy:focus-visible,
+.codeBlock .copy[data-copied] {
+  opacity: 1;
+}
+
+.codeBlock .copy:hover {
+  color: var(--text-9);
+}
+
+.codeBlock .copy[data-copied] {
+  color: var(--callout-tip);
+}
+
+/* Outlined and filled buttons shared by the nav and pages */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--border-3);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-9);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.button:hover {
+  text-decoration: none;
+  background: var(--bg-2);
+  border-color: var(--text-3);
+}
+
+.button-brand {
+  border-color: var(--brand);
+}
+
+.button-brand:hover {
+  background: var(--brand-strong);
+  border-color: var(--brand-strong);
+  color: #fff;
+}
+
+.button-large {
+  padding: 0.625rem 1.75rem;
+  font-size: 1rem;
+}
+
+/* Rio mark (see RioMark in Icons.tsx) */
+
+.rioMark {
+  --mark-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  line-height: 0;
+}
+
+.rioMark i {
+  display: block;
+  width: 0;
+  height: 0;
+  border: calc(var(--mark-size) / 2) solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  transition: border-color 0.3s ease;
+}
+
+a:hover .rioMarkLeft {
+  border-color: #fb43fe;
+  border-right-color: transparent;
+}
+
+a:hover .rioMarkRight {
+  border-color: #00dbe5;
+  border-right-color: transparent;
+}
+
+/* Focus */
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

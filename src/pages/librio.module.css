@@ -1,0 +1,10 @@
+.page {
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem max(20px, env(safe-area-inset-left, 0px)) 6rem;
+}
+
+.article {
+  width: 100%;
+  max-width: 52rem;
+}
