@@ -10,12 +10,12 @@ import {
 } from '@/components/Icons';
 import Search from '@/components/Search';
 import { docs } from '@/lib/content';
-import { NAV_LINKS, SITE } from '@/lib/site';
+import { NAV_LINKS } from '@/lib/site';
 import { NavTree } from '@/components/Docs/NavTree';
 import styles from './styles.module.css';
 
 /**
- * Sticky top bar: mark + wordmark, search, section links, GitHub and the
+ * Sticky top bar: the mark, search, section links, GitHub and the
  * outlined Download button. Under 768px the links and, on docs pages, the
  * docs tree move into a full-height menu behind the hamburger.
  */
@@ -35,7 +35,6 @@ export default function Navbar() {
       <div className={clsx('container-wide', styles.inner)}>
         <RouterLink to="/" className={styles.brand} aria-label="Rio home">
           <RioMark />
-          <span className={styles.wordmark}>{SITE.name}</span>
         </RouterLink>
 
         <div className={styles.actions}>
